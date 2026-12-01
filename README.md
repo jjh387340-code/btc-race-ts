@@ -1,5 +1,9 @@
 # BTC scalp-race bot
 
+[![make.fun · btc-race-4h-20261201-1000](https://make.fun/badge/btc-race-4h-20261201-1000.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
+[![rank](https://make.fun/badge/btc-race-4h-20261201-1000/jjh387340-code/btc-race-ts/rank.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
+[![reward](https://make.fun/badge/btc-race-4h-20261201-1000/jjh387340-code/btc-race-ts/reward.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
+
 A bot for make.fun's **"BTC scalp race on 1-minute bars"**
 (`btc-race-4h-20261201-1000`): it trades Coinbase Wrapped BTC (cbBTC)
 against USDC on 1-minute bars, starting from 1,000 USDC of paper money,
@@ -44,11 +48,11 @@ order never corrupts the bot's books.
 
 | Metric | Value |
 |---|---|
-| Net P&L | **+13.27 USDC (+1.33%)** |
-| Trades | 156 |
-| Max drawdown | 3.49% |
+| Net P&L | **+14.39 USDC (+1.44%)** |
+| Trades | 154 |
+| Max drawdown | 3.48% |
 | Win rate | 1.000 |
-| Fees | $7.91 |
+| Fees | $7.81 |
 | Sharpe (per bar) | 0.013 |
 | Exposure | 0.954 |
 
@@ -59,7 +63,7 @@ on. It costs nothing and changes nothing.
 For comparison on the same window: buy-and-hold +$25.32 (1 trade, fails the
 20-trade guardrail), house `ema-cross` −$74.32 (56 trades), house
 `momentum` +$19.38 (1 trade). This bot trades the 20-trade guardrail for
-about $12 of the buy-and-hold profit and keeps the drawdown at 3.5%.
+about $11 of the buy-and-hold profit and keeps the drawdown at 3.5%.
 
 Robustness checks (a Python replica of the same logic, plus direct
 edge-case runs of this TypeScript bot through a synthetic harness): on each
@@ -80,7 +84,7 @@ order.
 
 ## Parameters
 
-In `main.ts`: `SELL_R5_BPS = 70`, `BUYBACK_BPS = 16`,
+In `main.ts`: `SELL_R5_BPS = 70`, `BUYBACK_BPS = 20`,
 `BUYBACK_MAX_BARS = 5`, `MAX_TRIMS = 2`, `DIP_R5_BPS = -50`,
 `DIP_TP_BPS = 20`, `DIP_MAX_HOLD = 30`, `MAX_DIPS = 1`,
 `TRIM_USDC = $105`, `FALLBACK_BARS = 15`, `MAX_SLIPPAGE_BPS = 300`,
